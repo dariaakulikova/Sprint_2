@@ -8,31 +8,42 @@ class EmployeeSalary:
         self.email = email
     
     @classmethod
-    def get_hours(cls, hours, rest_days):
+    def get_hours(cls, name, hours, rest_days, email):
         if hours is None:
-            return (7 - rest_days) * 8
-        return hours
+            hours = (7 - rest_days) * 8
+        return cls(name, hours, rest_days, email)
 
     @classmethod
-    def get_email(cls, name, email):
+    def get_email(cls, name, hours, rest_days, email):
         if email is None:
-            return f"{name}@email.com"
-        return email
+            email = f"{name}@email.com"
+        return cls(name, hours, rest_days, email)
 
     @classmethod
     def set_hourly_payment(cls, new_payment):
         cls.hourly_payment = new_payment
         
     def salary(self):
-        actual_hours = self.get_hours(self.hours, self.rest_days)
-        return actual_hours * self.hourly_payment
+        return self.hours * self.hourly_payment
 
 #проверки работы методов класса EmployeeSalary
-#dasha = EmployeeSalary('Daria_Kulikova', 48, 2, 'dariaakulikova@gmail.com')
-#print(dasha.get_hours(dasha.hours, dasha.rest_days))
-#print(dasha.get_hours(None, dasha.rest_days))
-#print(dasha.get_email(dasha.name, dasha.email))
-#print(dasha.get_email(dasha.name, None))
-#print(dasha.salary())
-#EmployeeSalary.set_hourly_payment(1100)
-#print(dasha.salary())
+dasha = EmployeeSalary('Daria_Kulikova', 48, 2, 'dariaakulikova@gmail.com')
+anna = EmployeeSalary('Anna_Kulikova', None, 3, None)
+
+dasha = EmployeeSalary.get_hours(dasha.name, dasha.hours, dasha.rest_days, dasha.email)
+anna = EmployeeSalary.get_hours(anna.name, anna.hours, anna.rest_days, anna.email)
+print(dasha.hours) 
+print(anna.hours)
+
+dasha = EmployeeSalary.get_email(dasha.name, dasha.hours, dasha.rest_days, dasha.email)
+anna = EmployeeSalary.get_email(anna.name, anna.hours, anna.rest_days, anna.email)
+print(dasha.email) 
+print(anna.email)
+
+print(dasha.salary())
+print(anna.salary())
+
+# рассчет зарплаты сотрудников при изменении почасовой оплаты
+EmployeeSalary.set_hourly_payment(1100)
+print(dasha.salary())
+print(anna.salary())
